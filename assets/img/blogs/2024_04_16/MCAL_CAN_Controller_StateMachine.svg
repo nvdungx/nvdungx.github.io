@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 435" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">AUTOSAR MCAL CAN driver and controller state machine</title>
+  <desc id="desc">Shows the CAN driver state transition from CAN_UNINIT to CAN_READY and the CAN controller state machine transitions between CAN_CS_UNINIT, CAN_CS_STOPPED, CAN_CS_STARTED, and CAN_CS_SLEEP, including hardware register mappings and Bus-Off handling.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b85450"/>
+    </marker>
+    <style>
+      .banner-txt { fill: #183044; font: 600 13px Arial, sans-serif; text-anchor: middle; }
+      .state-name { fill: #183044; font: 700 13.5px Arial, sans-serif; text-anchor: middle; }
+      .state-sub { fill: #334b5c; font: 12px Arial, sans-serif; text-anchor: middle; }
+      .lbl-blue { fill: #355c7d; font: 600 12px Arial, sans-serif; text-anchor: middle; }
+      .lbl-blue-end { fill: #355c7d; font: 600 12px Arial, sans-serif; text-anchor: end; }
+      .lbl-blue-start { fill: #355c7d; font: 600 12px Arial, sans-serif; text-anchor: start; }
+      .lbl-green { fill: #2e7d32; font: 700 12px Arial, sans-serif; text-anchor: middle; }
+      .lbl-red { fill: #b85450; font: 700 12px Arial, sans-serif; text-anchor: middle; }
+      .line-blue { fill: none; stroke: #355c7d; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .line-green { fill: none; stroke: #2e7d32; stroke-width: 2.2; marker-end: url(#arrow-green); }
+      .line-red { fill: none; stroke: #b85450; stroke-width: 2.2; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <!-- Driver State Banner -->
+  <rect x="35" y="20" width="855" height="46" rx="8" fill="#f3f7fa" stroke="#355c7d" stroke-width="1.8"/>
+  <text class="banner-txt" x="462" y="48">Driver State (Can_DriverStateType):   CAN_UNINIT  ──[ Can_Init() ]──▶  CAN_READY  ──[ Can_DeInit() ]──▶  CAN_UNINIT</text>
+
+  <!-- CAN_CS_UNINIT -->
+  <rect x="35" y="150" width="160" height="90" rx="10" fill="#f5f5f5" stroke="#666666" stroke-width="2"/>
+  <text class="state-name" x="115" y="176">CAN_CS_UNINIT</text>
+  <line x1="47" y1="187" x2="183" y2="187" stroke="#666666" stroke-width="1"/>
+  <text class="state-sub" x="115" y="207">Reset default</text>
+  <text class="state-sub" x="115" y="225">No bus activity</text>
+
+  <!-- CAN_CS_STOPPED -->
+  <rect x="300" y="150" width="220" height="90" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text class="state-name" x="410" y="176">CAN_CS_STOPPED</text>
+  <line x1="314" y1="187" x2="506" y2="187" stroke="#d6b656" stroke-width="1"/>
+  <text class="state-sub" x="410" y="207">HW Init mode (INRQ=1, INAK=1)</text>
+  <text class="state-sub" x="410" y="225">Baudrate &amp; filter editable</text>
+
+  <!-- CAN_CS_STARTED -->
+  <rect x="690" y="150" width="200" height="90" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text class="state-name" x="790" y="176">CAN_CS_STARTED</text>
+  <line x1="704" y1="187" x2="876" y2="187" stroke="#82b366" stroke-width="1"/>
+  <text class="state-sub" x="790" y="207">Normal mode (INRQ=0, INAK=0)</text>
+  <text class="state-sub" x="790" y="225">Active Tx / Rx on CAN bus</text>
+
+  <!-- CAN_CS_SLEEP -->
+  <rect x="300" y="335" width="220" height="80" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text class="state-name" x="410" y="361">CAN_CS_SLEEP</text>
+  <line x1="314" y1="372" x2="506" y2="372" stroke="#6c8ebf" stroke-width="1"/>
+  <text class="state-sub" x="410" y="391">HW Sleep (SLEEP=1, SLAK=1)</text>
+  <text class="state-sub" x="410" y="407">Low power / Wakeup ready</text>
+
+  <!-- UNINIT -> STOPPED -->
+  <path class="line-blue" d="M195 195 H295"/>
+  <text class="lbl-blue" x="247" y="183">Can_Init()</text>
+
+  <!-- STOPPED -> STARTED -->
+  <path class="line-green" d="M520 166 Q605 110 686 164"/>
+  <text class="lbl-green" x="605" y="114">Can_SetControllerMode(STARTED)</text>
+
+  <!-- STARTED -> STOPPED -->
+  <path class="line-blue" d="M690 202 Q605 240 524 202"/>
+  <text class="lbl-blue" x="605" y="246">Can_SetControllerMode(STOPPED)</text>
+
+  <!-- Bus-Off STARTED -> STOPPED -->
+  <path class="line-red" d="M790 240 V305 H560 V232 H524"/>
+  <text class="lbl-red" x="690" y="324">HW Bus-Off (TEC &gt; 255) → CanIf_ControllerBusOff()</text>
+
+  <!-- STOPPED <-> SLEEP -->
+  <path class="line-blue" d="M375 240 V331"/>
+  <text class="lbl-blue-end" x="365" y="292">SetMode(SLEEP)</text>
+
+  <path class="line-blue" d="M435 335 V244"/>
+  <text class="lbl-blue-start" x="445" y="282">SetMode(STOPPED)</text>
+  <text class="lbl-blue-start" x="445" y="298">/ HW Wakeup</text>
+</svg>

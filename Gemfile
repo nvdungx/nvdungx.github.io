@@ -1,13 +1,14 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
-gem "jekyll"
-gem "jekyll-gist"
-gem "jekyll-paginate"
-gem "jekyll-seo-tag"
-gem 'jekyll-target-blank'
-gem 'wdm', '>= 0.1.0' if Gem.win_platform?
+gem "jekyll-theme-chirpy", "~> 7.6"
 
-install_if -> { RUBY_PLATFORM =~ %r!mingw|mswin|java! } do
-  gem "tzinfo", "~> 1.2"
+gem "html-proofer", "~> 5.0", group: :test
+
+platforms :windows, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
   gem "tzinfo-data"
 end
+
+gem "wdm", "~> 0.2.0", :platforms => [:windows]

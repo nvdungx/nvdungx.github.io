@@ -2,8 +2,8 @@
 layout: post
 title: Adaptive AUTOSAR Overview
 date: 2024-02-26 03:21:40
-categories: [automotive, software]
-tags: [intermediate, design, architecture]
+categories: [Automotive, AUTOSAR]
+tags: [autosar, adaptive-autosar, architecture]
 last_modified_at: 2024-02-26
 ---
 
@@ -67,7 +67,7 @@ Example of reduced behavioral dynamics (communication, memory, execution & timin
 | Vehicle Update and Configuration Management |                                vucm                                |            #VUM            |
 |          Safe Hardware Accelerator          |                                shwa                                |            #SHA            |
 
-# I. Overview Functional Clusters (Building Block)
+## I. Overview Functional Clusters (Building Block)
 > daemon-based: process that run in the background.  
 >
 > Machine: is quasi a virtualized ECU-HW, an entity where software can
@@ -77,7 +77,7 @@ between a Machine and a ECU-HW.
 
 `NOTE`: *following diagrams serve as an initial reference of FC interfaces. It does not address all possible Adaptive Platform FC interfaces, which is depended on the specific Vendor's interpretation and implementation.*  
 
-### I.1 Runtime
+#### I.1 Runtime
 **`Execution Management`**: responsible to control Processes of the AUTOSAR Adaptive Platform and Adaptive Applications (i.e. starts, configures, and stops Processes) 
 - entry point of AUTOSAR Adaptive Platform, started by OS during system boot
 - control startup/shutdown of AUTOSAR Adaptive Platform
@@ -130,7 +130,7 @@ Startup sequence: OS or hypervisor initialize then start the `Execution Manageme
   <figcaption>OS Interface</figcaption>
 </figure>
 
-### I.2 Communication
+#### I.2 Communication
 **`Communication Management`**: responsible for all levels of service-oriented communication 
 between applications in a distributed real-time embedded environment. That is, `intra-process` 
 communication, `inter-process` communication and `inter-machine` communication.  
@@ -166,7 +166,7 @@ communication, `inter-process` communication and `inter-machine` communication.
   <figcaption>Time Synchronization interfaces</figcaption>
 </figure>
 
-### I.3 Storage
+#### I.3 Storage
 **`Persistency`**:  store and retrieve information to/from non-volatile storage of a Machine.
 - persistent data is always `private to one Process` and is persisted across boot and ignition cycles (only path of exchange data is Communication Management)
 - supports concurrent access from multiple threads of the same application running in the context of the same Process.
@@ -177,7 +177,7 @@ communication, `inter-process` communication and `inter-machine` communication.
   <figcaption>Persistency interfaces</figcaption>
 </figure>
 
-### I.4 Security
+#### I.4 Security
 **`Cryptography`**: provides various cryptographic routines to ensure confidentiality of data, to ensure
 integrity of data (e.g., using hashes), and auxiliary functions for example key management and
 random number generation. 
@@ -205,7 +205,7 @@ random number generation.
   <figcaption>Firewall interfaces</figcaption>
 </figure>
 
-### I.5 Safety
+#### I.5 Safety
 **`Platform Health Manager`**: perform safety-critical processes execution monitoring and manage watchdog operation.
 - performs (aliveness, logical, and deadline) supervision of Processes in safety-critical setups and reports failures to State Management.
 - controls the Watchdog that in turn supervises the Platform Health Management.
@@ -214,7 +214,7 @@ random number generation.
   <figcaption>Platform Health Manager interfaces</figcaption>
 </figure>
 
-### I.6 Configuration
+#### I.6 Configuration
 **`Update and Configuration Management`**:  responsible for updating, installing, removing and
 keeping a record of the software on an AUTOSAR Adaptive Platform in a safe and secure way.
 <figure>
@@ -239,7 +239,7 @@ removing and keeping a record of the software installed in an entire vehicle.
 </figure>
 
 
-### I.7 Diagnostic
+#### I.7 Diagnostic
 **`Diagnostic Management`**: responsible for handling diagnostic functionalities.
 - manage diagnostic events produced by the individual Processes.
 - provides access to diagnostic data for external Diagnostic Clients via standardized network protocols (ISO 14229, 13400).
@@ -249,13 +249,13 @@ removing and keeping a record of the software installed in an entire vehicle.
 </figure>
 
 
-# II. Adaptive AUTOSAR Development Methodology
+## II. Adaptive AUTOSAR Development Methodology
 > AUTOSAR_AP_TR_Methodology  
 
 **Development methodology** is a common technical approach (i.e. development steps and corresponding outputs). 
 Adaptive AUTOSAR development methodology is built upon the existed Classic Platform (an extension without re-invent the wheel).
 
-### what are development activities?  
+#### what are development activities?  
 
 *<u>in term of software</u>*  
 **OEM**: define **vehicle** function architecture  
@@ -269,7 +269,7 @@ Above figure shows a generic top-down approach methodology of Adaptive AUTOSAR d
 
 `In term of deployment`, on ECU level, Adaptive AUTOSAR is slightly different compare to Classic AUTOSAR. But for the development in general, the Adaptive Application development\[`application`\] and Machine configuration/integration\[`platform`\] are similar to development activities in Classic AUTOSAR(Application SWCs and BSW configuration/integration).  
 
-### corresponding output artifacts?  
+#### corresponding output artifacts?  
 
 So what is the output artifacts from above development activities? (i.e. data exchange between involved parties in the development process).  
 ![output-artifact](/assets/img/blogs/2024_02_27/Output-Artifacts.svg)
@@ -279,10 +279,10 @@ So what is the output artifacts from above development activities? (i.e. data ex
 - The `implementation` artifacts is practically the same as the `source code` is realized in C++ and the output `executables` are multiple application/platform-level binaries, which are `deployed as processes` in POSIX-runtime environment.  
 - For the `configuration`\[*manifest*\]: design manifest `arxml` i.e. configured step and corresponding deploy manfiest `(pre-compile)generated code`, `(post-build)json`, `runtime environment configured files` i.e. actual deployed data.  
 
-# III. Adaptive AUTOSAR concept
+## III. Adaptive AUTOSAR concept
 > AUTOSAR_FO_EXP_SWArchitecturalDecisions, AUTOSAR_AP_EXP_PlatformDesign, AUTOSAR_AP_EXP_SWArchitecture, AUTOSAR_AP_TPS_ManifestSpecification  
 
-### design approach and implementation? 
+#### design approach and implementation? 
 `Crucial concepts that needs to be understand` before design/implement Adaptive Platform: POSIX OS system call, kernel IPC, share memory mechanism, filesystem, processes, executable, thread, concurrency.  
 
 ⟹ The overall system and Adaptive Platform design approach: `Service-oriented-Architecture`  
@@ -299,7 +299,7 @@ Implementation: reuse of existing standard such as STL
   <figcaption>Sample Implementation Source Structure</figcaption>
 </figure>
 
-### execution, service and machine manifest?
+#### execution, service and machine manifest?
 Manifest mean a formal specification of `configuration content`, combination with other artifacts
 (like binary files) that contain executable code to which the Manifest applies to provide specific functionalities. 
 Manifest of a FC could be distributed into multiple physical files.  
@@ -341,7 +341,7 @@ information of applications running on the AUTOSAR adaptive platform, bundled wi
 - binding of executable to actual process and related attributes such as timing, priority, resources,..
 - start-up configuration and dependencies between processes and their states
 
-### how adaptive AUTOSAR software deployment work?
+#### how adaptive AUTOSAR software deployment work?
 So after complete the implementation, you shall have the following output artifacts:
 - AA, FC executables
 - their corresponding shared libs and external/public headers

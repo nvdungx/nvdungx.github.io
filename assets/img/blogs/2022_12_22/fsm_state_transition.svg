@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 370" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">Finite State Machine state transitions with error event handling</title>
+  <desc id="desc">State diagram with STATE_IDLE, STATE_RUNNING, and STATE_FAULT showing transitions triggered by SIG_START, SIG_TIMEOUT, SIG_ERR_OVERHEAT, and SIG_RESET, plus a footer distinguishing expected errors from contract violations.</desc>
+  <defs>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#183044"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b85450"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2e7d32"/>
+    </marker>
+    <style>
+      .state-name { fill: #183044; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+      .state-act { fill: #334b5c; font: 12.5px Arial, sans-serif; text-anchor: middle; }
+      .tr-blue { fill: #183044; font: 600 12.5px Arial, sans-serif; text-anchor: middle; }
+      .tr-red { fill: #b85450; font: 700 12px Arial, sans-serif; text-anchor: middle; }
+      .tr-green { fill: #2e7d32; font: 700 12.5px Arial, sans-serif; text-anchor: middle; }
+      .legend-txt { fill: #334b5c; font: 600 12.5px Arial, sans-serif; text-anchor: middle; }
+      .line-dark { fill: none; stroke: #183044; stroke-width: 2; marker-end: url(#arrow-dark); }
+      .line-blue { fill: none; stroke: #355c7d; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .line-red { fill: none; stroke: #b85450; stroke-width: 2.2; marker-end: url(#arrow-red); }
+      .line-green { fill: none; stroke: #2e7d32; stroke-width: 2.2; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+
+  <!-- Initial pseudo-state -->
+  <circle cx="48" cy="140" r="10" fill="#183044"/>
+  <path class="line-dark" d="M58 140 H105"/>
+
+  <!-- STATE_IDLE -->
+  <rect x="110" y="100" width="160" height="80" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text class="state-name" x="190" y="128">STATE_IDLE</text>
+  <line x1="122" y1="140" x2="258" y2="140" stroke="#82b366" stroke-width="1.2"/>
+  <text class="state-act" x="190" y="162">entry / stop_motor()</text>
+
+  <!-- STATE_RUNNING -->
+  <rect x="430" y="100" width="160" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text class="state-name" x="510" y="128">STATE_RUNNING</text>
+  <line x1="442" y1="140" x2="578" y2="140" stroke="#6c8ebf" stroke-width="1.2"/>
+  <text class="state-act" x="510" y="162">entry / start_motor()</text>
+
+  <!-- STATE_FAULT -->
+  <rect x="735" y="100" width="160" height="80" rx="12" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+  <text class="state-name" x="815" y="128">STATE_FAULT</text>
+  <line x1="747" y1="140" x2="883" y2="140" stroke="#b85450" stroke-width="1.2"/>
+  <text class="state-act" x="815" y="162">entry / enter_safe_state()</text>
+
+  <!-- IDLE -> RUNNING -->
+  <path class="line-blue" d="M270 118 Q350 64 426 116"/>
+  <text class="tr-blue" x="350" y="72">SIG_START [is_ready]</text>
+
+  <!-- RUNNING -> IDLE -->
+  <path class="line-blue" d="M430 162 Q350 214 274 164"/>
+  <text class="tr-blue" x="350" y="212">SIG_TIMEOUT / log_done()</text>
+
+  <!-- RUNNING -> FAULT -->
+  <path class="line-red" d="M590 140 H730"/>
+  <text class="tr-red" x="662" y="128">SIG_ERR_OVERHEAT</text>
+
+  <!-- FAULT -> IDLE -->
+  <path class="line-green" d="M815 180 V265 H190 V185"/>
+  <rect x="425" y="253" width="155" height="22" rx="4" fill="#ffffff"/>
+  <text class="tr-green" x="502" y="269">SIG_RESET [temp_ok]</text>
+
+  <!-- Legend footer -->
+  <rect x="40" y="305" width="855" height="42" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="legend-txt" x="467" y="331">Expected Error (e.g. SIG_ERR_OVERHEAT) → handled as FSM Event   |   Contract Violation (e.g. NULL event) → ASSERT() fail-fast</text>
+</svg>

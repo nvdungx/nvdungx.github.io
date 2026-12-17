@@ -2,8 +2,8 @@
 layout: post
 title: Electric Vehicle Charging Overview
 date: 2022-10-03 00:00:00
-categories: [automotive]
-tags: [intermediate, development]
+categories: [Automotive, EV Charging]
+tags: [ev-charging, iec-61851, iso-15118, chademo, gbt-27930]
 last_modified_at: 2026-03-29
 ---
 
@@ -17,14 +17,14 @@ This blog is a summarized record about types of electric vehicle `charging stati
 
 > NOTE: version of standards addressed in this blog: CHAdeMO-2.0, ISO15118-2019, IEC 61851-2017, GB/T 2015, J1772-2017, NACS-2022 
 
-# I. Types of Electric Vehicle Charging
+## I. Types of Electric Vehicle Charging
 
 <figure>
   <img src="/assets/img/blogs/2022_10_03/type-charging.webp" alt="charging category">
   <figcaption>image from versinetic.com</figcaption>
 </figure>
 
-### I.1. AC Charging
+#### I.1. AC Charging
 With AC charging, `EV shall use it own Onboard Charger` to receive and convert AC to DC energy and charge its High Voltage Battery, where Charging Station EVSE is more like a controlled smart switch with safety and monitoring features.
 
 According to **SAE standard J1772(adopted in North America, Japan market)**, they classify AC Charging into `2 level`:  
@@ -87,7 +87,7 @@ For **European/International standard IEC-61851 (same for China standard GB/T 18
 > Higher current = larger charging cord/cable size.  
 > Usually charging cable should come with a `resistor in the proximity line` that `coded the maximum current capacity` of cable assembly. (*proximity line* is a pin in charging interface, as the name it help to indicate insertion status between charge plug and socket)  
 
-### I.2. DC Fast Charging
+#### I.2. DC Fast Charging
 Unlike AC charging, where the vehicle's **Onboard Charger (OBC)** converts power, with DC Fast Charging, `Charging Station responsible` for converting Grid AC to DC and `delivers DC electricity directly to the vehicle's HV battery`. This allows for significantly higher power levels and faster charging speeds since the high-power power electronic components have more space and reside close to grid.  
 
 ---
@@ -152,7 +152,7 @@ It was also one of the earliest DC standards that define bidirectional charging 
 > CHAdeMO and GB/T work in conjunction to release their common charging standard `ChaoJi(aka CHAdeMO 3.0 release in 2021)`
 
 
-### I.3. Wireless / Inductive Charging
+#### I.3. Wireless / Inductive Charging
 Wireless Power Transfer (WPT) eliminates physical connectors using magnetic resonance and induction. Charging Station shall have a primary coil(Ground Assembly) creates a magnetic field, which induces a current in a secondary coil on the EV.  
 The charging power rate is similar to AC charing, which is around 11kW.  
 <figure>
@@ -167,8 +167,8 @@ Standards that define Wireless power transfer system:
 
 ---
 
-# II. EV Connector Types
-### II.1. Type 1 (SAE J1772)
+## II. EV Connector Types
+#### II.1. Type 1 (SAE J1772)
 * **Region**: North America, Japan, South Korea.
 * **Type**: AC Single-phase or Split-phase
   <img src="/assets/img/blogs/2022_10_03/J1772_connector.png" alt="charging connector" width="300" height="300">
@@ -179,7 +179,7 @@ Standards that define Wireless power transfer system:
   * CP: control pilot line(basic signalling with PWM and voltage level control)  
   * PP: proximity line  
 
-### II.2. Type 2 (Mennekes / IEC 62196-2 / GB/T 20234 AC)
+#### II.2. Type 2 (Mennekes / IEC 62196-2 / GB/T 20234 AC)
 * **Region**: Europe, Global International.
 * **Type**: AC Single or Three-Phase.
   <img src="/assets/img/blogs/2022_10_03/IEC_62196-2_Type_2.png" alt="charging connector" width="325" height="300">
@@ -190,14 +190,14 @@ Standards that define Wireless power transfer system:
   * CP: control pilot line(basic signalling with PWM and voltage level control)  
   * PP: proximity line  
 
-### II.3. CCS (Combined Charging System)
+#### II.3. CCS (Combined Charging System)
 CCS is an extension of Type 1 and Type 2 connectors, `adding two large DC pins at the bottom` for high-voltage fast charging.
 * **CCS Type 1**: Used in North America. Combines J1772 (top) with DC pins.
   <img src="/assets/img/blogs/2022_10_03/J1772_connector_DC.png" alt="charging connector" width="300" height="400">
 * **CCS Type 2**: Used in Europe. Combines Mennekes (top) with DC pins. The AC pins on the top could be retain or remove depend on capability of Charger(i.e. they could support both AC and DC charging or not, normally Charger either support AC or DC only).
   <img src="/assets/img/blogs/2022_10_03/CCS2.png" alt="charging connector" width="450" height="325">
 
-### II.4. CHAdeMO
+#### II.4. CHAdeMO
 * **Region**: Japan (global adoption in early EVs like Nissan Leaf).
 * **Type**: DC only.
   <img src="/assets/img/blogs/2023_04_16/CHAdeMO_connector.svg" alt="charging connector" width="300" height="300">
@@ -210,7 +210,7 @@ CCS is an extension of Type 1 and Type 2 connectors, `adding two large DC pins a
   * PP: Connector proximity detection charge interlock, disables drivetrain while connected  
   * C-H/C-L: CAN bus communication with vehicle bus to establish operational parameters  
 
-### II.5. GB/T 20234 DC
+#### II.5. GB/T 20234 DC
 * **Region**: China.
 * **Type**: DC only.
   <img src="/assets/img/blogs/2022_10_03/GBT_20234_DC.png" alt="DC physical interface" width="325" height="300">
@@ -221,7 +221,7 @@ CCS is an extension of Type 1 and Type 2 connectors, `adding two large DC pins a
   * PE : protective earth  
   * A+, A-: auxiliary power supply, 12V low voltage to supply the charging circuit on Vehicle side  
 
-### II.6. Tesla Proprietary Connector (NACS)
+#### II.6. Tesla Proprietary Connector (NACS)
 * **Region**: Primarily North America for Tesla vehicle and their super charger.
 * **Type**: Combined AC and DC (same pins for both AC and DC charging).
   <img src="/assets/img/blogs/2022_10_03/tesla-charging-interface.png" alt="physical interface">
@@ -245,11 +245,11 @@ CCS is an extension of Type 1 and Type 2 connectors, `adding two large DC pins a
 
 ---
 
-# III. Communication Standards
+## III. Communication Standards
 So how do charging station and EV communicate to coordinate their power transfer operation?  
 Those information will be transfer via communication pin and bus protocol, which we have mention in above, and we shall have a quick overview of those communication standards in this section.  
 
-### III.1. Basic Signaling on Control Pilot line (IEC 61851-1, SAE J1772, GB/T 18487.1_AC)
+#### III.1. Basic Signaling on Control Pilot line (IEC 61851-1, SAE J1772, GB/T 18487.1_AC)
 Control Pilot is the mandatory communication line defined in **IEC 61851-1**, **GB/T 18487.1** and **SAE J1772** for AC charging. Charging Station and EV convey information and coordinate the AC charging session via this control pilot and proximity line.
 * **Proximity line**: is used to signal that the charging gun connector has made physical connection to vehicle inlet. Also vehicle can `interpret the maximum current transfer capability` of the charging assembly by measuring the voltage level on this pin (charging cord has a current coding resistor inside it).  
 ![alt](/assets/img/blogs/2022_10_03/AC_ControlPilot.png)
@@ -260,7 +260,7 @@ EV then measure the duty cycle of PWM signal to interpret what is the maximum av
 
 > More detailed description of Basic Signalling communication on Control Pilot line can be found here [TBD]
 
-### III.2. Power Line Communication and High Level Communication protocol (ISO 15118, SAE J2931, DIN 70121)
+#### III.2. Power Line Communication and High Level Communication protocol (ISO 15118, SAE J2931, DIN 70121)
 In case of DC charging(for NACS, J1772 or IEC61851), beside Basic Signalling on Control Pilot, High-level communication(HLC) is also a mandatory digital communication protocol for bidirectional communication between EV an charging stations. HLC message is injected on control pilot line via under layer HomePlug Green PHY(Ethernet II) power line(PLC) signal.
 <figure>
   <img src="/assets/img/blogs/2022_10_03/PowerLineCommunication.png" alt="power line communication">
@@ -291,7 +291,7 @@ They are tightly coupled: Basic Signalling PWM provides continuous basic safety 
 
 > More detailed description of ISO15118 Power Line Communication and High Level Communication(V2G) protocol can be found here [TBD]
 
-### III.3. CHAdeMO communication
+#### III.3. CHAdeMO communication
 In CHAdeMO standard, charger and vehicle coordinate their changing session (initiate, exchange the charging control and management information) via proximity pin, charge sequence/permission pins signal and CAN bus with a predefined collection of CAN frame(CAN 2.0B). 
 <figure>
   <img src="/assets/img/blogs/2022_10_03/CHAdeMO-Sequence-Circuit.jpg" alt="CHAdeMO communication">
@@ -315,7 +315,7 @@ Hence requires additional cross-check between signal lines and CAN signal to det
 
 > More detailed description of CHAdeMO CAN communication can be found here [TBD]
 
-### III.4. GB/T 27930 communication
+#### III.4. GB/T 27930 communication
 For the GB/T DC charging the communication is defined in GB/T 18487.1 DC appendix and detailed communication messages are defined in GB/T 27930.  
 The GB/T charging communication protocol is based on SAE J1939 network protocol and uses CAN bus as direct connection between charging station and battery management system (BMS).
 
@@ -332,7 +332,7 @@ The GB/T charging communication protocol is based on SAE J1939 network protocol 
 
 > More detailed description of DC GB/T 27930 protocol can be found here [TBD]
 
-# IV. Conclusion
+## IV. Conclusion
 To ensure safety and interoperability, equipment must be tested against rigorous standards. Below is a brief overview on the standards(IEC) for the components involved in charging infrastructure.
 <figure>
   <img src="/assets/img/blogs/2022_10_03/charging-standard.jpg" alt="charging standards">

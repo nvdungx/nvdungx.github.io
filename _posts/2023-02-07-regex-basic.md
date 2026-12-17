@@ -2,8 +2,8 @@
 layout: post
 title: Mastering Regular Expressions - tool that everyone should know
 date: 2023-02-07 00:00:00
-categories: [programming]
-tags: [automation, intermediate, text processing]
+categories: [Dev Tools, Automation]
+tags: [regex, automation, text-processing]
 last_modified_at: 2023-02-08
 ---
 
@@ -11,12 +11,12 @@ When I first started as a junior engineer on an MCAL (Microcontroller Abstractio
 
 We had introduced a new **DEM (Diagnostic Event Manager)** error into the parameter definition of CAN module. Consequently, every CDF in the CAN module’s test environment needed an additional DEM reference added under the `DemEventParameterRefs` container as below:
 
-{% highlight xml %}
+```xml
 <ECUC-REFERENCE-VALUE>
     <DEFINITION-REF DEST="ECUC-SYMBOLIC-NAME-REFERENCE-DEF">/VENDOR/EcucDefs_Can/Can/CanDemEventParameterRefs/CAN_E_TX_HISTORY_OVERFLOW</DEFINITION-REF>
     <VALUE-REF DEST="ECUC-CONTAINER-VALUE">/ActiveEcuC/Dem/DemConfigSet/CAN_E_TX_HISTORY_OVERFLOW</VALUE-REF>
 </ECUC-REFERENCE-VALUE>
-{% endhighlight %}
+```
 
 At the time, my workflow was to load the updated PDF into a configuration tool, manually import each test environment CDF, re-save them, and export them again so they would include the new reference parameters. 
 
@@ -26,7 +26,7 @@ After agonizing through a dozen files, I realized this was not a sustainable way
 
 I whipped up a Bash script after a few searches on Stack Overflow. It wasn't pretty, but it got the job done:
 
-{% highlight bash %}
+```bash
 #!/usr/bin/bash
 
 for filename in ./*.arxml; do
@@ -42,21 +42,21 @@ for filename in ./*.arxml; do
                   <VALUE-REF DEST="ECUC-CONTAINER-VALUE">/ActiveEcuC/Dem/DemConfigSet/CAN_E_TX_HISTORY_OVERFLOW</VALUE-REF>\
                 </ECUC-REFERENCE-VALUE>' $filename
 done
-{% endhighlight %}
+```
 
 Looking back, I realize how much easier this would have been if I had known **Regular Expressions (Regex)**. That entire scripting headache could have been resolved with a single "Search and Replace" in Notepad++ using a pattern like this:
 
 ![example_regex](/assets/img/blogs/2023_01_02/regex_example.png)
 
 **Find:** 
-{% highlight regex %}
+```regex
 (<SHORT-NAME>CanDemEventParameterRefs<\/SHORT-NAME>)([\s\S]*?)(^\s*)(<ECUC-REFERENCE-VALUE>)
-{% endhighlight %}
+```
 
 **Replace:** 
-{% highlight regex %}
+```regex
 $1$2$3<ECUC-REFERENCE-VALUE>\r\n$3  <DEFINITION-REF DEST="ECUC-SYMBOLIC-NAME-REFERENCE-DEF">/VENDOR/EcucDefs_Can/Can/CanDemEventParameterRefs/CAN_E_TX_HISTORY_OVERFLOW</DEFINITION-REF>\r\n$3  <VALUE-REF DEST="ECUC-CONTAINER-VALUE">/ActiveEcuC/Dem/DemConfigSet/CAN_E_TX_HISTORY_OVERFLOW</VALUE-REF>\r\n$3</ECUC-REFERENCE-VALUE>\r\n$3$4
-{% endhighlight %}
+```
 
 After a few more encounters like this, I eventually stumbled upon **regular expression** and read some more advanced concept about it. Since then, Regex has become one of the most valuable skills I picked up in my early career.
 
@@ -118,7 +118,7 @@ Anchors do not match actual characters. Instead, they match **positions** within
 The table above covers the core syntax, but the magic comedown on how you combine these pieces to solve specific problems. Let’s look at a possible scenario in actual project.  
 Imagine you are analyzing a UART log from a Gateway ECU. The log spans several days of operation, and you need to find all security-related logs (`SEC:`) from **February 9, 2026**, specifically where a request was made to **ECU 0x1121**: 
 
-{% highlight log %}
+```plaintext
 2026-02-09 01:35:08.883420 SYS:Started Security Auditing Service.
 2026-02-09 01:35:08.931006 SYS:Started Measure the time from kernel boot to SGA-READY.
 2026-02-09 01:35:08.995003 SYS:Started SOME/IP Gateway.
@@ -132,14 +132,14 @@ Imagine you are analyzing a UART log from a Gateway ECU. The log spans several d
 2026-02-09 01:35:31.086513 SYS:Started gPTP Bridge is ready.
 ....
 2026-02-13 01:35:31.086513 SEC:Request security access level 0x11 to ECU 0x1121.
-{% endhighlight %}
+```
 
 #### Solution:
 To match this specific pattern, we can build the following expression:
 
-{% highlight regex %}
+```regex
 ^2026-02-09.*SEC:.*ECU 0x1121.*$
-{% endhighlight %}
+```
 
 #### Breaking Down Logic:
 *   `^2026-02-09` : We use the **Caret (Anchor)** to ensure the line starts exactly with our target date.

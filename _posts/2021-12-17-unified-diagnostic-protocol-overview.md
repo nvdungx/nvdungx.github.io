@@ -2,8 +2,8 @@
 layout: post
 title: Overview of Unified Diagnostic Services Protocol
 date: 2021-12-17 00:00:00
-categories: [automotive]
-tags: [intermediate, diagnostic]
+categories: [Automotive, Diagnostics]
+tags: [diagnostics, uds, iso-14229, can]
 last_modified_at: 2023-02-15
 ---
 

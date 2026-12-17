@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 505" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">CHAdeMO OSI layered software architecture with AUTOSAR CDD split</title>
+  <desc id="desc">Maps CHAdeMO software modules onto OSI layers and AUTOSAR driver/physical tiers: BMS App SWC (State A-I FSM) interfaces via Update*/Get*, GetInitialValues, and 8 callbacks with vCanCcCdm CDD (session, negotiation, 9-11 msg/s watchdog), which bypasses L3/L4 Com/PduR to call CanIf at L2, sitting above MCAL drivers and L1 physical wires/pins.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L8,4.5 L0,8 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-blue-start" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M9,1 L1,4.5 L9,8 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L8,4.5 L0,8 z" fill="#a66a00"/>
+    </marker>
+    <marker id="arrow-amber-start" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M9,1 L1,4.5 L9,8 z" fill="#a66a00"/>
+    </marker>
+    <style>
+      .hdr-w { fill: #ffffff; font: 700 13px Arial, sans-serif; text-anchor: middle; }
+      .hdr-d { fill: #183044; font: 700 13px Arial, sans-serif; text-anchor: middle; }
+      .box-t { fill: #183044; font: 700 11.8px Arial, sans-serif; text-anchor: middle; }
+      .box-s { fill: #334b5c; font: 10.6px Arial, sans-serif; text-anchor: middle; }
+      .line-bi { fill: none; stroke: #355c7d; stroke-width: 1.8; marker-start: url(#arrow-blue-start); marker-end: url(#arrow-blue); }
+      .line-io { fill: none; stroke: #a66a00; stroke-width: 2; marker-start: url(#arrow-amber-start); marker-end: url(#arrow-amber); }
+    </style>
+  </defs>
+
+  <!-- OSI / Stack Column -->
+  <rect x="25" y="20" width="175" height="465" rx="10" fill="#f5f5f5" stroke="#666666" stroke-width="2"/>
+  <path d="M25 30 Q25 20 35 20 H190 Q200 20 200 30 V56 H25 Z" fill="#666666"/>
+  <text class="hdr-w" x="112" y="43">OSI / Stack Layer</text>
+
+  <rect x="38" y="68" width="149" height="66" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="112" y="96">L7 Application</text>
+  <text class="box-s" x="112" y="114">State A–I FSM &amp; Control</text>
+
+  <rect x="38" y="150" width="149" height="72" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="112" y="180">L6/L5 Session &amp; Safety</text>
+  <text class="box-s" x="112" y="199">Negotiation · 9–11Hz · Check</text>
+
+  <rect x="38" y="238" width="149" height="42" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text class="box-t" x="112" y="256">L4/L3 Net &amp; Transport</text>
+  <text class="box-s" x="112" y="272">Bypassed (No Com / PduR)</text>
+
+  <rect x="38" y="296" width="149" height="54" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="112" y="319">L2 Data Link (+BSW I/O)</text>
+  <text class="box-s" x="112" y="337">CanIf · CAN 2.0A @100ms</text>
+
+  <rect x="38" y="366" width="149" height="46" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="112" y="386">HW Drivers (MCAL)</text>
+  <text class="box-s" x="112" y="403">CAN / DIO / ADC</text>
+
+  <rect x="38" y="428" width="149" height="44" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="112" y="447">L1 Physical Media</text>
+  <text class="box-s" x="112" y="463">500k CAN + 12V I/O + DC</text>
+
+  <!-- Charger Column -->
+  <rect x="225" y="20" width="320" height="465" rx="10" fill="#fffaf0" stroke="#d6b656" stroke-width="2"/>
+  <path d="M225 30 Q225 20 235 20 H535 Q545 20 545 30 V56 H225 Z" fill="#d6b656"/>
+  <text class="hdr-d" x="385" y="43">Charger Side (EVSE / SECC)</text>
+
+  <rect x="242" y="68" width="286" height="66" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="385" y="96">Charger_ChargeControl_FSM (State A–I)</text>
+  <text class="box-s" x="385" y="114">V/I Ramp · Insulation Test · Welding Check</text>
+
+  <rect x="242" y="150" width="286" height="72" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+  <text class="box-t" x="385" y="180">EVSE Protocol Session &amp; Safety</text>
+  <text class="box-s" x="385" y="199">Connector Lock · Insulation · DCP Drop-out</text>
+
+  <rect x="242" y="238" width="175" height="42" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <rect x="242" y="296" width="175" height="54" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+  <text class="box-t" x="329" y="318">CanIf (CAN 2.0A @100ms)</text>
+  <text class="box-s" x="329" y="336">Tx: 0x108, 109 | Rx: 0x100..102</text>
+
+  <rect x="427" y="296" width="101" height="54" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="477" y="318">IoHwAb</text>
+  <text class="box-s" x="477" y="336">d1, d2, j, Lock</text>
+
+  <rect x="242" y="366" width="286" height="46" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="385" y="386">MCAL CAN / DIO (EVSE)</text>
+  <text class="box-s" x="385" y="403">CAN Controller + Relay / Port Drivers</text>
+
+  <rect x="242" y="428" width="286" height="44" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="385" y="447">EVSE Physical Connector</text>
+  <text class="box-s" x="385" y="463">CAN-H/L · d1 (②), d2 (⑩), j (④) · DC+/DC-</text>
+
+  <!-- EVSE Intra-column arrows -->
+  <path class="line-bi" d="M385 137 V147"/>
+  <path class="line-bi" d="M329 225 V293"/>
+  <rect x="250" y="248" width="159" height="22" rx="4" fill="#eeeeee"/>
+  <text class="box-s" x="329" y="263">Bypassed (Direct to CanIf)</text>
+  <path class="line-bi" d="M477 225 V293"/>
+  <path class="line-bi" d="M329 353 V363"/>
+  <path class="line-bi" d="M477 353 V363"/>
+  <path class="line-bi" d="M385 415 V425"/>
+
+  <!-- Vehicle Column -->
+  <rect x="580" y="20" width="320" height="465" rx="10" fill="#f3f7fa" stroke="#355c7d" stroke-width="2"/>
+  <path d="M580 30 Q580 20 590 20 H890 Q900 20 900 30 V56 H580 Z" fill="#355c7d"/>
+  <text class="hdr-w" x="740" y="43">Vehicle Side (BMS SWC + vCanCcCdm CDD)</text>
+
+  <rect x="597" y="68" width="286" height="66" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.6"/>
+  <text class="box-t" x="740" y="96">BMS App SWC (State A–I FSM)</text>
+  <text class="box-s" x="740" y="114">Target Current · Pin/CAN Cross-Check · DCFC</text>
+
+  <rect x="597" y="150" width="230" height="72" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="712" y="172">vCanCcCdm CDD (10ms MainFn)</text>
+  <text class="box-s" x="712" y="190">9–11 msg/s · 1s Stop · Ver Downgrade</text>
+  <text class="box-s" x="712" y="208">IF: Update*/Get*, GetInitVals, 8 Cbk</text>
+
+  <rect x="597" y="238" width="230" height="42" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <rect x="597" y="296" width="175" height="54" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+  <text class="box-t" x="684" y="318">CanIf (CAN 2.0A @100ms)</text>
+  <text class="box-s" x="684" y="336">Tx: 0x100..102 | Rx: 0x108, 109</text>
+
+  <rect x="782" y="296" width="101" height="54" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="832" y="318">IoHwAb</text>
+  <text class="box-s" x="832" y="336">PP, f, g, k, DCFC</text>
+
+  <rect x="597" y="366" width="286" height="46" rx="8" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="740" y="386">MCAL CAN / DIO (EV)</text>
+  <text class="box-s" x="740" y="403">CAN Controller + Pin / Contactor Drivers</text>
+
+  <rect x="597" y="428" width="286" height="44" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="740" y="447">Vehicle Physical Inlet</text>
+  <text class="box-s" x="740" y="463">C-H/C-L · PP (⑦), SS1 (②), DCP (④), SS2 (⑩)</text>
+
+  <!-- Vehicle Intra-column arrows (SWC <-> CDD, SWC <-> IoHwAb cleanly routed on right) -->
+  <path class="line-bi" d="M712 137 V147"/>
+  <path class="line-bi" d="M848 137 V293"/>
+  <path class="line-bi" d="M684 225 V293"/>
+  <rect x="610" y="248" width="204" height="22" rx="4" fill="#eeeeee"/>
+  <text class="box-s" x="712" y="263">Bypassed (CDD calls CanIf directly)</text>
+  <path class="line-bi" d="M684 353 V363"/>
+  <path class="line-bi" d="M832 353 V363"/>
+  <path class="line-bi" d="M740 415 V425"/>
+
+  <!-- Cross-side communication arrows (L1 Physical CAN & Discrete I/O) -->
+  <path class="line-bi" d="M532 442 H593"/>
+  <path class="line-io" d="M532 458 H593"/>
+</svg>

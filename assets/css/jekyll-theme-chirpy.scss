@@ -1,0 +1,34 @@
+---
+---
+
+@use 'main
+  {%- if jekyll.environment == 'production' -%}
+    .bundle
+  {%- endif -%}
+';
+
+/* Custom styles for technical diagrams and legacy callouts */
+.content img[src$='.svg'] {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.content figure {
+  margin: 1.25rem auto;
+  text-align: center;
+
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--text-muted-color);
+    margin-top: 0.4rem;
+  }
+}
+
+.content p.message {
+  padding: 0.85rem 1.1rem;
+  margin: 1.25rem 0;
+  border-left: 0.25rem solid var(--prompt-info-icon-color);
+  border-radius: 0.5rem;
+  background-color: var(--prompt-info-bg);
+}

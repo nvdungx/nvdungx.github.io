@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">Active Object design pattern architecture</title>
+  <desc id="desc">Two Active Objects, AO_Sensor and AO_Controller, each encapsulating a private event queue, private thread, and private data with FSM, communicating solely via asynchronous event posting without shared state or mutexes.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-blue-start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M10,1 L1,5 L10,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#a66a00"/>
+    </marker>
+    <style>
+      .hdr-txt { fill: #ffffff; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+      .title-txt { fill: #183044; font: 700 13.5px Arial, sans-serif; text-anchor: middle; }
+      .sub-txt { fill: #334b5c; font: 12.5px Arial, sans-serif; text-anchor: middle; }
+      .edge-txt { fill: #355c7d; font: 600 12px Arial, sans-serif; }
+      .amber-txt { fill: #8a5700; font: 700 12px Arial, sans-serif; text-anchor: middle; }
+      .badge-title { fill: #8a5700; font: 700 12.5px Arial, sans-serif; text-anchor: middle; }
+      .badge-item { fill: #4a3511; font: 12px Arial, sans-serif; }
+      .line-blue { fill: none; stroke: #355c7d; stroke-width: 2; marker-end: url(#arrow-blue); }
+      .line-blue-bi { fill: none; stroke: #355c7d; stroke-width: 2; marker-start: url(#arrow-blue-start); marker-end: url(#arrow-blue); }
+      .line-amber { fill: none; stroke: #a66a00; stroke-width: 2.5; marker-end: url(#arrow-amber); }
+    </style>
+  </defs>
+
+  <!-- Active Object A -->
+  <rect x="30" y="30" width="340" height="360" rx="12" fill="#f3f7fa" stroke="#355c7d" stroke-width="2"/>
+  <path d="M30 42 Q30 30 42 30 H358 Q370 30 370 42 V68 H30 Z" fill="#355c7d"/>
+  <text class="hdr-txt" x="200" y="54">Active Object A (AO_Sensor)</text>
+
+  <rect x="60" y="90" width="280" height="60" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text class="title-txt" x="200" y="115">Private Event Queue</text>
+  <text class="sub-txt" x="200" y="136">FIFO [SIG_SAMPLE, ...]</text>
+
+  <rect x="60" y="185" width="280" height="70" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text class="title-txt" x="200" y="214">Private Thread (Event Loop)</text>
+  <text class="sub-txt" x="200" y="236">get_event() → dispatch(e) [RTC]</text>
+
+  <rect x="60" y="290" width="280" height="70" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text class="title-txt" x="200" y="319">Private Data + FSM</text>
+  <text class="sub-txt" x="200" y="341">sensor_cfg, state (No Mutex Needed)</text>
+
+  <path class="line-blue" d="M200 150 V181"/>
+  <text class="edge-txt" x="210" y="171">pop</text>
+
+  <path class="line-blue-bi" d="M200 259 V286"/>
+  <text class="edge-txt" x="210" y="277">owns</text>
+
+  <!-- Active Object B -->
+  <rect x="550" y="30" width="340" height="360" rx="12" fill="#f3f7fa" stroke="#355c7d" stroke-width="2"/>
+  <path d="M550 42 Q550 30 562 30 H878 Q890 30 890 42 V68 H550 Z" fill="#355c7d"/>
+  <text class="hdr-txt" x="720" y="54">Active Object B (AO_Controller)</text>
+
+  <rect x="580" y="90" width="280" height="60" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text class="title-txt" x="720" y="115">Private Event Queue</text>
+  <text class="sub-txt" x="720" y="136">FIFO [SIG_TEMP_DATA, ...]</text>
+
+  <rect x="580" y="185" width="280" height="70" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text class="title-txt" x="720" y="214">Private Thread (Event Loop)</text>
+  <text class="sub-txt" x="720" y="236">get_event() → dispatch(e) [RTC]</text>
+
+  <rect x="580" y="290" width="280" height="70" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text class="title-txt" x="720" y="319">Private Data + FSM</text>
+  <text class="sub-txt" x="720" y="341">ctrl_state, duty_cycle</text>
+
+  <path class="line-blue" d="M720 150 V181"/>
+  <text class="edge-txt" x="730" y="171">pop</text>
+
+  <path class="line-blue-bi" d="M720 259 V286"/>
+  <text class="edge-txt" x="730" y="277">owns</text>
+
+  <!-- Async Message Passing -->
+  <path class="line-amber" d="M340 220 H460 V120 H575"/>
+  <rect x="388" y="88" width="144" height="22" rx="4" fill="#ffffff"/>
+  <text class="amber-txt" x="460" y="104">async post(SIG_TEMP)</text>
+
+  <!-- Isolation Boundary Callout -->
+  <rect x="390" y="272" width="140" height="88" rx="8" fill="#fff7e6" stroke="#a66a00" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text class="badge-title" x="460" y="294">Isolation Boundary</text>
+  <text class="badge-item" x="404" y="315">• No Shared State</text>
+  <text class="badge-item" x="404" y="333">• No Mutex / Lock</text>
+  <text class="badge-item" x="404" y="351">• No Deadlock</text>
+</svg>

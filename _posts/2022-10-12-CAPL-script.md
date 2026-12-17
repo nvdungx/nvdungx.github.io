@@ -2,8 +2,8 @@
 layout: post
 title: CAPL scripting
 date: 2022-10-12 00:00:00
-categories: [programming]
-tags: [testing, beginner]
+categories: [Automotive, Testing]
+tags: [capl, canoe, can, testing]
 last_modified_at: 2022-12-28
 ---
 
@@ -35,9 +35,9 @@ Some characteristics of CAPL script are:
 > .can: is execution code and compiled  
 > .cin: is for common/library function, and shall be included by .can  
 
-# I. Program Structure
+## I. Program Structure
 **Sample CAPL script - simulation node that monitor CAN message and update the sysvar value to be displayed on CANoe Panel**  
-{% highlight C %}
+```c
 /*@@var:*/
 variables 
 {
@@ -141,20 +141,20 @@ void SetLightDsp (long headLight, long hazardFlasher)
   }
 }
 /*@@end*/
-{% endhighlight %}
+```
 
 Above sample script shall be stored in a *.can file, which then shall be complied with CAPL Compiler into executable file in CBF(CAPL Binary Format *.cbf).
 For a `test node`, main section of CAPL test script are:  
-### I.1 `include`
+#### I.1 `include`
 - Include files contain arbitrary but complete sections of a CAPL program: includes, variables and functions. All variables and functions that are included via the Include files will be available as global variables and functions.  
 - The sequence of inclusion is irrelevant. The compiler reports any duplicate symbols as an error between included files and between included files and the main program. `Code and data from included and parent files may use each other mutually`.  
 - One exception to the prohibition of duplicate symbols is that `on start`, `on preStart`, `on preStop `and on `stopMeasurement` may coexist in both the included file and the parent file. In these functions, the code is executed sequentially: first the code from the included file and then the code from the parent file. This means that the Include files are used to perform three tasks: declare data types, define variables and provide an (inline) function library.
 ![inclusion](/assets/img/blogs/2022_10_12/inclusion.svg)
 
-### I.2 `variable`
+#### I.2 `variable`
 - CAPL program variables can be declared in each function as local variable or under `variables section` as global variables.
 > NOTE: CAPL only allow declare local variable at the beginning section of the function.
-{% highlight C %}
+```c
 variables 
 {
 // similar to C language, CAPL provide some primitive type such as:
@@ -212,7 +212,7 @@ linFrame * linMsg;
 message 0x701 msg;
 
 }
-{% endhighlight %}
+```
 ![variable object](/assets/img/blogs/2022_10_12/variable.png)
 - Struct, array, `associative field`, object, when used as function parameter will be `passed as reference` by default.
 - Other primitive data type has to used `&` to mark that it shall be `passed as reference`. E.g. `void Function(byte& ref); Function(var);`, and implicit conversion, e.g., from byte to long, is not possible.
@@ -229,7 +229,7 @@ message 0x701 msg;
 
 
 ![syvar2](/assets/img/blogs/2022_10_12/sysvar2.png)
-{% highlight C %}
+```c
 on sysvar DoorFL::RewritableData.MirrorSettings.Availability
 {
     // on sysVar is called only when the value of the variable changes. It can also be written as on sysVar_change
@@ -246,7 +246,7 @@ testResetSysVarValue(sysvar::DoorFL::AuthenticationStatus); // signal as functio
 testWaitForSysVar(sysvar::DoorFL::AuthenticationStatus, 1000);
 dwordValue = sysGetVariableDWord(sysvar::DoorFL::InternalData);
 sysSetVariableDWord(sysvar::DoorFL::InternalData, 0x022);
-{% endhighlight %}
+```
 ![sysvar](/assets/img/blogs/2022_10_12/sysvar.png)
 
 
@@ -263,7 +263,7 @@ sysSetVariableDWord(sysvar::DoorFL::InternalData, 0x022);
 >  
 > In case of your **configuration is created manually**, **no CANoeIL simulation** node and either with or without DBC, you **have to implement the callback functions as a signal transmission/receive driver** by your own if you want to manipulate signal as below.   
 
-{% highlight C %}
+```c
 // Database objects are identified with the following syntax
 
 // Network access:
@@ -304,9 +304,9 @@ on signal_update signalname // called with every signal reception
 on signal ( signalname1 | signalname2 | ...) // handling several signals
 // /Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/CANoeCANalyzer/Test/TestFeatureSet/TFSSignalOrientedAccess.htm
 // /Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/CANoeCANalyzer/LibrariesPackages/VectorILCAN/VectorILCAN.htm
-{% endhighlight %}
+```
 
-### I.3 `on <event>`
+#### I.3 `on <event>`
 <figure>
   <img src="/assets/img/blogs/2022_10_12/event.png" alt="CAPL events">
   <figcaption>CAPL event available in CAPL editor</figcaption>
@@ -319,7 +319,7 @@ In a test nodes most of the time, you don't need to define the event handler, be
 </figure>
 
 But some time, you might need access to a lower layer level of data, which can not be provided by CANoe APIs or you just want to create a custom procedure to filter event, in that cases define these `on <event>` handle and a notification mechanism(e.g. using sysvar, text event notification) will help you a lot during testing process.  
-{% highlight C %}
+```c
 // handling event on SimulatedHeadUnit node port in EthernetNetwork bus
 on ethernetPacket ethernetPort::EthernetNetwork::SimulatedHeadUnit.*
 {
@@ -339,14 +339,14 @@ void checkSomeIPSD(void) // << test function, which is executed sequentially.
     // process data received from `on <event>`
 }
 // Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/Shared/CAPL/General/EventProceduresOverview.htm
-{% endhighlight %}
+```
 Above is a sample on how to create/handle your event and integrate it into your testing sequence.
 
-### I.4 `functions`
+#### I.4 `functions`
 Syntactically, function definition and usage in CAPL is the same as C.  
 Beside that CAPL provides some advanced programming mechanism such as:
   - Overloading of functions (i.e. multiple functions with the same name but different parameter lists).
-{% highlight C %}
+```c
 int diagSendRequestWaitResult(diagRequest *req)
 {
   ...
@@ -355,9 +355,9 @@ int diagSendRequestWaitResult(diagRequest *req, dword reqTimeout, dword respTime
 {
   ...
 }
-{% endhighlight %}
+```
   - Function delegate: Instead of passing the name of a CAPL function explicitly defined elsewhere in the program as a parameter to a predefined function (e.g. consumedMethodRef::CallAsync), you can also define a small function directly at the position of the parameter. This function has no name and is called a delegate (in other programming languages you will also find the terms lambda expression or anonymous function).
-{% highlight C %}
+```c
 MirrorAdjustment.consumerSide[CANoe,LeftMirror].Adjust.CallAsync(-50, 0,
     delegate (callContext MirrorAdjustment.Adjust cco1)
     {
@@ -368,10 +368,10 @@ MirrorAdjustment.consumerSide[CANoe,LeftMirror].Adjust.CallAsync(-50, 0,
 // Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/CAPLFunctions/CommunicationObjects/Methods/CAPLfunctionConsumedMethodRefCallAsync.htm
 // Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/CAPLFunctions/CommunicationObjects/CAPLfunctionsCOOverview.htm
 // Help01/CANoeCANalyzerHTML5/CANoeCANalyzer.htm#Topics/CANoeCANalyzer/CommunicationConcept/Programming/CCPFunctions.htm
-{% endhighlight %}
+```
 
 A test function/control function is a predefined test procedure that is parameterized with concrete parameter values for execution. These are the most frequently used test procedures that are occupied with values in an `XML test module` and brought to execution. The execution of the function is noted in the `test report` and eventually leads to a `verdict` change of the surrounding `test case`.  
-{% highlight C %}
+```c
 testfunction testEnvPreparation() // prefix testfunction keyword
 {
   // << this "testEnvPreparation" can be reference in other test cases, 
@@ -403,7 +403,7 @@ testfunction testEnvPreparation() // prefix testfunction keyword
         <capltestfunction name="testEnvCleanup" title="Test environment cleanup"/>
     </completion>
 </testmodule>
-{% endhighlight %}
+```
   
 CAPL also come with a library of predefined(intrinsic) functions. For the selection of a predefined function, the CAPL browser makes available the CAPL Function Explorer.
 <figure>
@@ -411,8 +411,8 @@ CAPL also come with a library of predefined(intrinsic) functions. For the select
   <figcaption>CAPL library functions</figcaption>
 </figure>
 
-### I.5 `testcases`
-{% highlight C %}
+#### I.5 `testcases`
+```c
 testcase diagnostic_001_opr_normal_load() // prefix testcase keyword
 {
   /*   TC variables   */
@@ -455,7 +455,7 @@ testcase diagnostic_001_opr_normal_load() // prefix testcase keyword
   /* TC post-run clean up */
   tcPostRun(enLabType_SETUP_A);
 }
-{% endhighlight %}
+```
 Above is a sample testcase structure
 - testcase description and traceability information
 - testcase precondition setup
@@ -464,7 +464,7 @@ Above is a sample testcase structure
 
 These testcase can be lated called by CAPL test node MainTest or XML test node.
 
-# II. Execution Concept
+## II. Execution Concept
 
 A key difference between CAPL and C or C++ relates to when and how program elements are called. 
 In C, for example, all processing sequences begin with the central start function main().  
@@ -487,7 +487,7 @@ For stimulation and examination purposes the test modules/test units can access
 
 An ECU may be tested by itself, or as part of a network consisting of various ECUs where the object of testing is called a System Under Test or SUT. CANoe's options are available to the test modules/test units , e.g. panels for user interaction or writing of outputs to the Write Window.
 
-# III. Actual Project Example
+## III. Actual Project Example
 Refer to following [example github repos](https://github.com/nvdungx/CANoeSample), it contain a CANoe simulation configuration (base on CANoe sample UDS config - to reuse the diagnostic database because without license you can not create new .cdd file and on the other hand I don't have access to ODX format standard specification either):
 - DUT ECU - Door: simulated real ECU in a project
 - SGateway: simulated peer node ECU, which is defined in network description dbc.

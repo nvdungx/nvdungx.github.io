@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 452" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">GB/T 27930 AUTOSAR CDD software architecture</title>
+  <desc id="desc">Four-layer AUTOSAR-based software architecture for GB/T 27930 DC charging: Control APIs and Battery Demand connect to the vCanCcGbt Complex Driver (Intel Little-Endian codec, 7-state FSM), which transmits via PduR to CanIf (IF PDUs) and J1939Tp (TP PDUs), while Charge Control and HV Safety drive IoHwAb and MCAL ADC/DIO.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L8,4.5 L0,8 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-blue-start" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M9,1 L1,4.5 L9,8 z" fill="#355c7d"/>
+    </marker>
+    <style>
+      .sec-b { fill: #355c7d; font: 700 12px Arial, sans-serif; }
+      .sec-a { fill: #8a5700; font: 700 12px Arial, sans-serif; }
+      .sec-p { fill: #6a457c; font: 700 12px Arial, sans-serif; }
+      .box-t { fill: #183044; font: 700 12px Arial, sans-serif; text-anchor: middle; }
+      .box-s { fill: #334b5c; font: 10.8px Arial, sans-serif; text-anchor: middle; }
+      .line-bi { fill: none; stroke: #355c7d; stroke-width: 1.8; marker-start: url(#arrow-blue-start); marker-end: url(#arrow-blue); }
+    </style>
+  </defs>
+
+  <!-- Layer 4: Application -->
+  <rect x="30" y="20" width="860" height="92" rx="10" fill="#f3f7fa" stroke="#355c7d" stroke-width="2"/>
+  <text class="sec-b" x="45" y="38">Application Layer (BMS / EVCC or EVSE / SECC)</text>
+
+  <rect x="45" y="46" width="260" height="54" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+  <text class="box-t" x="175" y="68">Control APIs &amp; Fault Reaction</text>
+  <text class="box-s" x="175" y="88">ChargerPlugged · Suspend · BmsError</text>
+
+  <rect x="330" y="46" width="260" height="54" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+  <text class="box-t" x="460" y="68">Battery Limits &amp; Demand Logic</text>
+  <text class="box-s" x="460" y="88">28 AppVCanCcGbt_* Callouts</text>
+
+  <rect x="615" y="46" width="260" height="54" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.6"/>
+  <text class="box-t" x="745" y="68">Charge Control &amp; HV Safety</text>
+  <text class="box-s" x="745" y="88">Plug / Contactor (&lt;5A open) · IMD</text>
+
+  <!-- App to CDD & App to IoHwAb -->
+  <path class="line-bi" d="M175 104 V134"/>
+  <path class="line-bi" d="M460 104 V134"/>
+  <path class="line-bi" d="M745 104 V279"/>
+
+  <!-- Layer 3: Complex Driver -->
+  <rect x="30" y="138" width="560" height="94" rx="10" fill="#fffaf0" stroke="#d6b656" stroke-width="2"/>
+  <text class="sec-a" x="45" y="156">AUTOSAR Complex Driver (e.g. vCanCcGbt CDD — 10 ms MainFunction)</text>
+
+  <rect x="45" y="162" width="260" height="62" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="175" y="180">7-State Protocol FSM &amp; 2011/2015</text>
+  <text class="box-s" x="175" y="197">INIT → HANDSHAKE → PARAM</text>
+  <text class="box-s" x="175" y="213">→ CHARGE → STAT / ERR / FINISH</text>
+
+  <rect x="320" y="162" width="255" height="62" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="447" y="186">Intel Little-Endian Codec &amp; Timers</text>
+  <text class="box-s" x="447" y="206">Valid-RX Reset · Opt. 10ms TP Gap · BEM/CEM</text>
+
+  <!-- CDD routes exclusively through PduR -->
+  <path class="line-bi" d="M460 236 V279"/>
+
+  <!-- Layer 2: BSW Communication & I/O -->
+  <rect x="30" y="258" width="860" height="88" rx="10" fill="#f9f5fc" stroke="#9673a6" stroke-width="2"/>
+  <text class="sec-p" x="45" y="276">AUTOSAR BSW Communication &amp; I/O Services</text>
+
+  <rect x="45" y="283" width="255" height="52" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="172" y="305">J1939Tp (TPCM / TPDT)</text>
+  <text class="box-s" x="172" y="324">&gt;8B TP PDUs (BRM, BCP, BCS, BMV)</text>
+
+  <rect x="330" y="283" width="260" height="52" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="460" y="305">PduR &amp; CanIf (PDU1)</text>
+  <text class="box-s" x="460" y="324">IF &lt;=8B → CanIf | TP &gt;8B → J1939Tp</text>
+
+  <!-- PduR <-> J1939Tp link -->
+  <path class="line-bi" d="M304 309 H326"/>
+
+  <rect x="615" y="283" width="260" height="52" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="745" y="305">IoHwAb (Signals &amp; Actuators)</text>
+  <text class="box-s" x="745" y="324">CC1 (12/6/4V) · CC2 (12/6V) · K1–K6</text>
+
+  <path class="line-bi" d="M460 339 V377"/>
+  <path class="line-bi" d="M745 339 V377"/>
+
+  <!-- Layer 1: MCAL -->
+  <rect x="30" y="370" width="860" height="62" rx="10" fill="#f5f5f5" stroke="#666666" stroke-width="2"/>
+  <rect x="45" y="381" width="545" height="40" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="317" y="399">MCAL CAN Driver (CAN 2.0B · 29-bit Extended ID)</text>
+  <text class="box-s" x="317" y="415">ISO 11898 · 250 kbps · 2-node bus (S+ / S-)</text>
+
+  <rect x="615" y="381" width="260" height="40" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.4"/>
+  <text class="box-t" x="745" y="399">MCAL ADC / DIO Drivers</text>
+  <text class="box-s" x="745" y="415">CC1, CC2, Aux (A+/A-), K1–K6</text>
+</svg>

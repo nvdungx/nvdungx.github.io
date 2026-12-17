@@ -2,8 +2,8 @@
 layout: post
 title: EGAS Architecture Concept
 date: 2022-03-20 00:00:00
-categories: [automotive]
-tags: [intermediate, functional safety, design]
+categories: [Automotive, Functional Safety]
+tags: [functional-safety, iso-26262, egas, architecture]
 last_modified_at: 2023-02-15
 ---
 
@@ -11,14 +11,14 @@ last_modified_at: 2023-02-15
 In this post, we will go through the overview of EGAS concept, there will be deviation because my experience with applying EGAS concept is not with an ICE engine management ECU.
 But in the end, I think it will be the same in term of target and core principles for any kind of project. For the specification of EGAS, you can search and find it on the internet.
 
-# I. Introduction
+## I. Introduction
 
   Drive-by-Wire-Systems are now state-of-the-art technology for control gasoline and diesel engines. The high conditions on these systems and the integration into networked vehicle systems requires a closely monitoring of their functionalities.  
 A group of German automotive manufacturers([VDA](https://www.vda.de/en)) have created the EGAS working group, with target of standardize the monitoring concept for their engine control system. Below image show the main points about EGAS Concept.
 ![EGAS Overview](/assets/img/blogs/2022_03_04/EGAS-overview.png)
 > **safety-architecture***: EGAS architecture concept is in compliance with the ISO26262 specification. Because of this, you can apply the concept for your functional safety project(other systems in vehicle that required closely monitoring) as a well-trusted design principles.
 
-# II. Basic principles
+## II. Basic principles
 
 > **Terminology:**  
 > **driving cycle**: operation time between the key initiate engine start/stop.  
@@ -27,7 +27,7 @@ A group of German automotive manufacturers([VDA](https://www.vda.de/en)) have cr
 > **failure reaction**: the completeness of all initiated measures after the error detection, in order to reduce the failure effect to a permissible limit.  
 > **E/E**: electrical and electronic.  
 
-### II.1 Guidelines for development
+#### II.1 Guidelines for development
   Below are list of **EGAS Developing Guidelines** that shall be adhere during development of a system following EGAS concept. Under each guideline item is an further explanation base on my own understanding and experiences.
 1. Protection of life has the highest priority.  
     <span style="color:#3ac580">&#10233; pretty straight forward, safety of the driver and anyone involve is the most importance.</span>  
@@ -65,7 +65,7 @@ A group of German automotive manufacturers([VDA](https://www.vda.de/en)) have cr
 17. The technical safety concept shall be implemented in accordance with the requirements of ISO26262.  
     <span style="color:#3ac580">&#10233; EGAS concept is in compliance with ISO26262</span>  
 
-### II.2 The Architecture
+#### II.2 The Architecture
 
   Now we will go into system architecture design to cover above principles.With a basic system, we should have inputs(sensor data, communication data,...), processing unit(which carry out control operation and intended functions), outputs(actuators being controlled by the processing unit, causing effect on the outside environment).  
   If the basic system only care about functioning as its intended, corresponding to the inputs, and able to keep operating consistently over a long period of time then we can say the system is reliable. But upon faulty inputs(user use it wrong, corruption of input data, abnormal operating condition...) or fault that's rooted from the internal components(part ware down, random faulty E/E part,...), how does the system react? Could it cause a catastrophic failure and effect to the surrounding environment and users ⟹ If so we can say that is not a safe system, reliable might be but not safe.  
@@ -96,7 +96,7 @@ We can see that 1oo1D and 1oo2(serial on the output) offer the same "High Safety
 
 For more information about other configuration type of system architecture, you can read more about them in the book **"Control Systems Safety Evaluation and Reliability"** by William M. Goble
 
-#### EGAS 3 level system concept
+##### EGAS 3 level system concept
 > `fail-safe`: upon the occurrence of a failure, the system shifts into safe mode. Depending on the **fail-safe response** of the safety mode, it may **either continue to be fully operational or not**.  
 > `fail-silent/fail-degraded/fail-stop`: when a failure arises, the system transitions into a safe state, operating at a **reduced capacity or ceasing to produce output** (becoming silent) to minimize potential damage or hazards. **The subsequent preventive action to address the failure should be initiated by the user.**  
 > `fail-operational`: often termed as "fault-tolerant", a system is designed such that a failure **does not halt its overall functionality**. Instead, the system reconfigures itself to **counterbalance the fault, ensuring continued correct operation**.  
@@ -116,7 +116,7 @@ And the red circle highlights are point of monitoring for signal paths and outpu
   <figcaption>1oo1D system configuration</figcaption>
 </figure>
 
-# III. Example System
+## III. Example System
 For our example, we shall consider a DCDC power converter system. As said above, EGAS concept compliance with ISO26262,
 so the analysis and design of system shall following all the step define in ISO26262.
 <figure>
@@ -124,7 +124,7 @@ so the analysis and design of system shall following all the step define in ISO2
   <figcaption>DCDC system block diagram</figcaption>
 </figure>
 
-### III.1 System Definition (Item Definition)
+#### III.1 System Definition (Item Definition)
   For system(item) definition, we should define and describe item's functionalities, dependencies on and interaction(interfaces) with user, environment(conditions) and other item in vehicle.
 <figure>
   <img src="/assets/img/blogs/2022_03_04/EGAS-item-lv-charging-function.png" alt="Low voltage charging item">
@@ -156,7 +156,7 @@ Convert High Voltage Direct Current(from HV Battery supply) power to Low Voltage
 ![alt](/assets/img/blogs/2022_03_04/EGAS-PSFB_circuit.png)
 DCDC PSFB converter consists of four power electronic switches (like MOSFETs or IGBTs) that form a full bridge on the primary side of the isolation transformer and diode rectifiers or MOSFET switches for synchronous rectification (SR) on the secondary side.  
 
-### III.2 Hazard Analysis and Hazard Assessment (HARA)
+#### III.2 Hazard Analysis and Hazard Assessment (HARA)
   For hazard analysis and risk assessment, the system functionalities are analyzed in every possible operating conditions/situations and risks of the system is determined.
 By apply `guide words(HAZOP) in combination with system's functional behavior`, for example: Excessive, Insufficient, Loss, Degraded, Intermittent, Erratic, Oscillitory, Undemanded, Reversed, Late, Early, Lack,... we can list out potential failure behaviors systematically.  
 Then apply these failures with possible operating condition, we get the output result are hazardous events, which shall be `evaluated with respect` to `severity(S)`, `probability of exposure(E)` and `controllability(C)` and given with an ASIL rate.
@@ -170,7 +170,7 @@ Then apply these failures with possible operating condition, we get the output r
 **SG4: Prevention of excessive voltage output**  
 > For the hazards that cause uncontrollable and hazardous events in vehicle, they required monitoring concept to transfer the vehicle into a controllable and safe state. (EGAS_e-87, EGAS_e-88)  
 
-### III.3 Functional Safety Concept (FSC/FSR)
+#### III.3 Functional Safety Concept (FSC/FSR)
 <u>To keep it short, we will only create sample analysis of the first SG1 to provide inputs for explaining EGAS concept</u>
 
 **SG1: Prevention of unintended thermal release**: with DCDC converter circuit, heat shall be produced by power switching FETs components and the isolation transformer during system operation.  
@@ -194,7 +194,7 @@ Then apply these failures with possible operating condition, we get the output r
   <small>Also, other attributes of the FSC/FSR is needed to be defined such as: FTTI, ASIL, ASIL decomposition, allocation, etc.</small>
 </p>
 
-### III.4 Technical Safety Concept (TSC/TSR)
+#### III.4 Technical Safety Concept (TSC/TSR)
 So we have the FSC and 2 FSRs, along with our pre-defined system architecture design(*III:DCDC system block diagram) -> system level safety TSC/TSR shall be derived from these inputs and incorporated back to system architecture.  
 The technical safety concept/safety mechanism design on the system level shall follow 3 level concept as discussed in previous section.  
 <figure>
@@ -248,7 +248,7 @@ Now apply above concept into our target system, we have 3 main section of the sa
 </figure>
 
 
-### III.5 System Reactions (Fault Handling - Safe State)
+#### III.5 System Reactions (Fault Handling - Safe State)
 As stated by previous guideline items: for fault handling - safe state, staged error reactions shall be strived.  
 ⟹ every failures shall be mapped with their corresponding reaction, reaction should try to isolate/resolve the fault locally(prevent fault propagation). If fault has direct impact on primary functionality, last resort actions such as shutoff actuators, reset whole system shall be used.
 
@@ -256,7 +256,7 @@ Example for Level 3 fault reaction as below:
 ![alt](/assets/img/blogs/2022_03_04/EGAS-fault_reaction1.png)
 ![alt](/assets/img/blogs/2022_03_04/EGAS-fault_reaction2.png)
 
-# IV. Conclusion
+## IV. Conclusion
 
 Generally, the EGAS concept adheres to the 1oo1D system configuration, which involves monitoring the primary function and diagnosing the safety signal path. Any identified faults are addressed appropriately through a staged error reaction, causing the system to transition into a `fail-silent, fail-degraded, or fail-stop` state..  
 ⟹ a good design concept to be adopted for ASIL B (and lower safety integrity system).  

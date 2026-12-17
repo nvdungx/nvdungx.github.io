@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">AUTOSAR MCAL CAN driver transmit, receive, and Bus-Off flow</title>
+  <desc id="desc">Shows interactions between Upper Layer CanIf, MCAL CAN Driver, and MCU CAN Hardware across transmit request, transmit confirmation, receive indication, and Bus-Off error handling paths.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b85450"/>
+    </marker>
+    <style>
+      .hdr-w { fill: #ffffff; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+      .hdr-d { fill: #183044; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+      .box-t { fill: #183044; font: 700 12.5px Arial, sans-serif; text-anchor: middle; }
+      .box-s { fill: #334b5c; font: 11.5px Arial, sans-serif; text-anchor: middle; }
+      .edge-b { fill: #355c7d; font: 700 11px Arial, sans-serif; text-anchor: middle; }
+      .edge-g { fill: #2e7d32; font: 700 11px Arial, sans-serif; text-anchor: middle; }
+      .edge-r { fill: #b85450; font: 700 11px Arial, sans-serif; text-anchor: middle; }
+      .line-b { fill: none; stroke: #355c7d; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .line-g { fill: none; stroke: #2e7d32; stroke-width: 2.2; marker-end: url(#arrow-green); }
+      .line-r { fill: none; stroke: #b85450; stroke-width: 2.2; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <!-- Column Containers -->
+  <rect x="30" y="25" width="210" height="390" rx="12" fill="#f9f5fc" stroke="#9673a6" stroke-width="2"/>
+  <path d="M30 37 Q30 25 42 25 H228 Q240 25 240 37 V61 H30 Z" fill="#9673a6"/>
+  <text class="hdr-w" x="135" y="48">Upper Layer (CanIf)</text>
+
+  <rect x="305" y="25" width="310" height="390" rx="12" fill="#f3f7fa" stroke="#355c7d" stroke-width="2"/>
+  <path d="M305 37 Q305 25 317 25 H603 Q615 25 615 37 V61 H305 Z" fill="#355c7d"/>
+  <text class="hdr-w" x="460" y="48">MCAL CAN Driver (Can)</text>
+
+  <rect x="680" y="25" width="210" height="390" rx="12" fill="#fffaf0" stroke="#d6b656" stroke-width="2"/>
+  <path d="M680 37 Q680 25 692 25 H878 Q890 25 890 37 V61 H680 Z" fill="#d6b656"/>
+  <text class="hdr-d" x="785" y="48">MCU CAN Hardware</text>
+
+  <!-- Row 1: Tx Request -->
+  <rect x="45" y="80" width="180" height="62" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="135" y="105">CanIf_Transmit()</text>
+  <text class="box-s" x="135" y="125">Selects Hth &amp; PduInfo</text>
+
+  <rect x="325" y="76" width="270" height="70" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8"/>
+  <text class="box-t" x="460" y="99">Can_Write(Hth, PduInfo)</text>
+  <text class="box-s" x="460" y="117">Lock exclusive area; check HTH</text>
+  <text class="box-s" x="460" y="134">Occupied → return CAN_BUSY</text>
+
+  <rect x="695" y="80" width="180" height="62" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="785" y="105">Tx Mailbox (HTH)</text>
+  <text class="box-s" x="785" y="125">Load ID, DLC, Data &amp; Tx Req</text>
+
+  <path class="line-b" d="M225 111 H320"/>
+  <text class="edge-b" x="272" y="101">call</text>
+  <path class="line-b" d="M595 111 H690"/>
+  <text class="edge-b" x="647" y="101">write reg</text>
+
+  <!-- Row 2: Tx Confirmation -->
+  <rect x="45" y="168" width="180" height="58" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="135" y="192">CanIf_TxConfirmation()</text>
+  <text class="box-s" x="135" y="211">Notifies PduR / upper stack</text>
+
+  <rect x="325" y="166" width="270" height="62" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8"/>
+  <text class="box-t" x="460" y="191">Tx ISR / Can_MainFunction_Write()</text>
+  <text class="box-s" x="460" y="211">Clear HW flag &amp; free swPduHandle</text>
+
+  <rect x="695" y="168" width="180" height="58" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="785" y="192">Tx Complete Flag</text>
+  <text class="box-s" x="785" y="211">Frame ACKed on CAN bus</text>
+
+  <path class="line-g" d="M695 197 H600"/>
+  <text class="edge-g" x="647" y="187">ISR / poll</text>
+  <path class="line-g" d="M325 197 H230"/>
+  <text class="edge-g" x="272" y="187">callback</text>
+
+  <!-- Row 3: Rx Indication -->
+  <rect x="45" y="252" width="180" height="60" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="135" y="276">CanIf_RxIndication()</text>
+  <text class="box-s" x="135" y="296">Mailbox + PduInfoPtr</text>
+
+  <rect x="325" y="250" width="270" height="64" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8"/>
+  <text class="box-t" x="460" y="275">Rx ISR / Can_MainFunction_Read()</text>
+  <text class="box-s" x="460" y="295">Fill Can_HwType &amp; PduInfoType</text>
+
+  <rect x="695" y="252" width="180" height="60" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+  <text class="box-t" x="785" y="276">Rx Filter &amp; FIFO (HRH)</text>
+  <text class="box-s" x="785" y="296">CanHwFilter match</text>
+
+  <path class="line-g" d="M695 282 H600"/>
+  <text class="edge-g" x="647" y="272">ISR / poll</text>
+  <path class="line-g" d="M325 282 H230"/>
+  <text class="edge-g" x="272" y="272">callback</text>
+
+  <!-- Row 4: Bus-Off -->
+  <rect x="45" y="336" width="180" height="58" rx="8" fill="#ffffff" stroke="#9673a6" stroke-width="1.6"/>
+  <text class="box-t" x="135" y="360">CanIf_ControllerBusOff()</text>
+  <text class="box-s" x="135" y="379">Triggers CanSM recovery</text>
+
+  <rect x="325" y="334" width="270" height="62" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.8"/>
+  <text class="box-t" x="460" y="359">Error ISR / MainFunction_BusOff()</text>
+  <text class="box-s" x="460" y="379">Set STOPPED &amp; notify CanIf</text>
+
+  <rect x="695" y="336" width="180" height="58" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.6"/>
+  <text class="box-t" x="785" y="360">Error Counters (TEC/REC)</text>
+  <text class="box-s" x="785" y="379">TEC &gt; 255 → Bus-Off</text>
+
+  <path class="line-r" d="M695 365 H600"/>
+  <text class="edge-r" x="647" y="355">ISR / poll</text>
+  <path class="line-r" d="M325 365 H230"/>
+  <text class="edge-r" x="272" y="355">callback</text>
+</svg>

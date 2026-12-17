@@ -2,8 +2,8 @@
 layout: post
 title: WSL install and using it with proxy
 date: 2022-10-07 00:00:00
-categories: [programming]
-tags: [development environment, beginner]
+categories: [Dev Tools, Setup]
+tags: [wsl, linux, proxy]
 last_modified_at: 2023-02-15
 ---
 
@@ -16,7 +16,7 @@ last_modified_at: 2023-02-15
 5. `wsl -d Ubuntu` *// open WSL*  
 
   If your PC is behind firewall, when you try to install/update package, following error shall occur.  
-{% highlight bash %}
+```bash
 user@usergrp:~$ sudo apt update
 Err:1 http://archive.ubuntu.com/ubuntu focal InRelease
   Connection failed [IP: 185.125.190.39 80]
@@ -35,7 +35,7 @@ W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/focal-updates/InReleas
 W: Failed to fetch http://archive.ubuntu.com/ubuntu/dists/focal-backports/InRelease  Connection failed [IP: 185.125.190.39 80]
 W: Failed to fetch http://security.ubuntu.com/ubuntu/dists/focal-security/InRelease  Connection failed [IP: 91.189.91.39 80]
 W: Some index files failed to download. They have been ignored, or old ones used instead.
-{% endhighlight %}
+```
 
 to fix above issues, following below step.  
 
@@ -47,7 +47,7 @@ Add following line after line "Defaults env_reset"
 4. `Defaults        env_keep = "http_proxy"`  
 
 Things should be able to run smoothly now.  
-{% highlight bash %}
+```bash
 user@usergrp:~$ sudo apt update
 Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [114 kB]
 Hit:2 http://archive.ubuntu.com/ubuntu focal InRelease
@@ -58,7 +58,7 @@ Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
 275 packages can be upgraded. Run 'apt list --upgradable' to see them.
-{% endhighlight %}
+```
 
 If adding proxy environment variables still not work, then we can configure the proxy setting directly to `apt` configuration.  
 Set the content of apt config file `/etc/apt/apt.conf` as below:

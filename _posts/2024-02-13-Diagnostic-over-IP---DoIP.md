@@ -2,8 +2,8 @@
 layout: post
 title: Diagnostic over IP(DoIP) Overview
 date: 2026-01-29 09:56:06
-categories: [automotive]
-tags: [intermediate, diagnostic]
+categories: [Automotive, Diagnostics]
+tags: [diagnostics, doip, iso-13400, uds, automotive-ethernet]
 last_modified_at: 2026-01-29
 ---
 
@@ -20,7 +20,7 @@ Standard specification that provide information on Diagnostic over IP(DoIP) are:
 - ISO 14229-5: Specifies IP-specific requirements for UDS services.
 - ISO 13400 (Parts 1–4): Defines the DoIP protocol, covering transport, network, data link, and physical layers.
 
-# I. DoIP Architecture Overview
+## I. DoIP Architecture Overview
 
 Diagnostic function is utilized in multiple use-cases from the vehicle development till servicing phase:
 - vehicle/ECU engineering (development)
@@ -46,7 +46,7 @@ Typical DoIP entities in a DoIP network:
 > 
 > Same approach as for the ECUs that under CAN sub-network.  
 
-# II. DoIP Protocol Stack
+## II. DoIP Protocol Stack
 
 <figure>
   <img src="/assets/img/blogs/2024_04_16/DoIP_OSI.svg" alt="DoIP OSI layer">
@@ -69,11 +69,11 @@ IPv4 and related modules requirements are for backward compatibility in case of 
 
 <hr/> 
 
-### <u>Protocol Components and Requirements:</u>  
+#### <u>Protocol Components and Requirements:</u>  
 
 > NOTE: It's not necessary to make deep investigation into these IETF standards, but to know what IP network activities are involved and how do they work will help you with the implementation/integration and bring-up of DoIP node.  
 
-#### **II.1\. Network data transmission component**  
+##### **II.1\. Network data transmission component**  
 The Network Layer handles the transmission of data to target IP node. Depending on supported interfaces, DoIP stack must implement one or both of the following:  
 
 | IPv6 and IPMCv6                                                                 | IPv4 and IPMCv4                                                                                                 |
@@ -83,13 +83,13 @@ The Network Layer handles the transmission of data to target IP node. Depending 
 
 > Any packets with a multi- or broadcast address as the source IP address shall be ignored.
 
-#### **II.2\. Address resolution and assignment**  
+##### **II.2\. Address resolution and assignment**  
 To establish communication, the node must **obtain an IP address and resolve IP addresses to MAC addresses**, and depend on network infrastructure, used IP layer, an ECU can utilize different mechanisms or approaches such as: 
 - **statically pre-configured IP address (except the Edge node external interface, most of vehicle ECUs internal IP interface should be statically pre-configured)**.
 - IP address is acquired dynamically from DHCP server.
 - link-local IP address by AutoIP (used as a fallback mechanism when DHCP is unavailable).
 
-##### **II.2.1 IP Address assignment:**   
+###### **II.2.1 IP Address assignment:**   
 If supported, vehicle DoIP entity shall **only implement DHCP client behavior**, and provided "host name"("DoIP-\<manufacturer_specific\>") as defined in IETF RFC 2132 or 4702.  
 
 | DHCPv6 client behavior                           | DHCP client behavior                           |
@@ -110,7 +110,7 @@ In addition, every IPv6-enabled interface automatically configures a link-local 
 >
 > In addition, the timing values for IPv4 AutoIP and IPv6 SLAAC may differ from defined ones in RFC specifications .e.g probing, announcing intervals are adjusted to improve performance and better suit automotive network environments.
 
-##### **II.2.2 Address Resolution:**  
+###### **II.2.2 Address Resolution:**  
 Once an IP address has been assigned, the node must resolve destination IP addresses to Ethernet MAC addresses in order to transmit frames on the link layer:  
 - ARP (IPv4): Define in IETF RFC 826, Address Resolution Protocol maps IPv4 addresses to MAC addresses.
 - NDP (IPv6): Define in IETF RFC 4861, Neighbor Discovery Protocol replaces ARP in IPv6 and provides:
@@ -118,7 +118,7 @@ Once an IP address has been assigned, the node must resolve destination IP addre
     * Duplicate Address Detection
     * Router and prefix discovery
 
-#### **II.3\. Data transportation**  
+##### **II.3\. Data transportation**  
 The Transport Layer manages end-to-end communication channel between the vehicle and the external test equipment.  
 
 | Transmission Control Protocol (TCP)                                                                                                                                                                                                                                                                                                                   | User Datagram Protocol (UDP)                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -140,9 +140,9 @@ The Transport Layer manages end-to-end communication channel between the vehicle
 > // TBD: reference read/information about Ethernet protocol stack
 
 
-# III. DoIP Functions
+## III. DoIP Functions
 
-### III.1 Message Structure
+#### III.1 Message Structure
 All of DoIP messages, which are sent or received over TCP or UDP use a same generic header as below:  
 
 ![DoIP msg structure](/assets/img/blogs/2024_04_16/doip_msg_structure.svg)
@@ -182,7 +182,7 @@ All of DoIP messages, which are sent or received over TCP or UDP use a same gene
 Vehicle DoIP entities process the received DoIP message and provide a generic negative response in case of received message has invalid header.  
 ![generic negative NACK](/assets/img/blogs/2024_04_16/doip_generic_header_nack.svg)
 
-### III.2 Core Functions
+#### III.2 Core Functions
 As previously described, both Edge, gateway and regular DoIP nodes should implement identical DoIP functionality. The only distinction is that internal vehicle nodes must route their communications to external test equipment through the Edge/gateway node, rather than a direct connection like the Edge node does.  
 
 <figure>
@@ -190,7 +190,7 @@ As previously described, both Edge, gateway and regular DoIP nodes should implem
   <figcaption>DoIP communication phases</figcaption>
 </figure>
 
-#### 1. Vehicle Discovery and Identification broadcast via UDP Channel
+##### 1. Vehicle Discovery and Identification broadcast via UDP Channel
 The Vehicle discovery and identification is carry-out via UDP communication channel (broadcast or multicast address).
 As soon as the Ethernet communication is link-up and the IP addresses are assigned, to establish the DoIP communication, the following "Handshake" phase activities shall be performed:  
 - The external test equipment shall send in vehicle identification request
@@ -250,7 +250,7 @@ IPv4 vs IPv6 Differences in Vehicle Discovery:
 - IPv4: Uses limited broadcast (255.255.255.255) or multicast for requests/announcements.
 - IPv6: Uses link-local multicast (e.g. ff02::1) – no broadcast equivalent.
 
-#### 2. TCP Connection Establishment and Routing Activation
+##### 2. TCP Connection Establishment and Routing Activation
 
 After external test equipment has identified the vehicle and its DoIP instances. To establish a DoIP diagnostic channel (logical link) to vehicle's ECUs, dedicated TCP/IP connection between test equipment with the DoIP Edge node and between DoIP Edge node and internal vehicle ECU's DoIP instances need to be created.  
 
@@ -329,7 +329,7 @@ From above routing activation response code, we can se the DoIP Node shall check
 
 ⟹ Routing Activation success then DoIP socket connection moves to Routing Activated state, and Tester can send UDS commands (0x8XXX).
 
-#### 3. Diagnostic Message Transport
+##### 3. Diagnostic Message Transport
 
 After routing activation stage, the UDS application data exchange can be carry-out.  
 - The UDS application data(service request/response) shall be sent via DoIP message type of 0x8001.
@@ -363,7 +363,7 @@ After routing activation stage, the UDS application data exchange can be carry-o
   <figcaption>Diagnostic message sequence</figcaption>
 </figure>
 
-#### 4. Session Handling and Reset Behavior
+##### 4. Session Handling and Reset Behavior
 To ensure a stable diagnostic session—especially during long operations like ECU flashing, DoIP specification also specify some other operations and corresponding message type for monitoring socket connection aliveness(`Alive Check`), query node capabilities(`Entity Status`), and verify vehicle readiness(`Power Mode`).  
 
 <figure>
@@ -381,7 +381,7 @@ To ensure a stable diagnostic session—especially during long operations like E
 | **0x4004** | Power Mode Response | UDP | Vehicle | Reports Ready/Not Ready state. |
 
 
-##### 4.1. DoIP TCP_DATA Session Maintenance: The Alive Check Mechanism
+###### 4.1. DoIP TCP_DATA Session Maintenance: The Alive Check Mechanism
 As mention in section II about the TCP connection, if DoIP node support \<n\> concurrent session it should provide \<n+1\> TCP sockets so that it still able to listen for new connection request and then check existed one whether they still available or not to release resource and provide for the new one.  
 <figure>
   <img src="/assets/img/blogs/2024_04_16/doip_n_socket_activity.png" alt="DoIP session">
@@ -401,32 +401,32 @@ Context: The Vehicle DoIP node supports 2 concurrent diagnostic sessions but mai
 4. To determine if it can accept this new tester, the DoIP node performs an Alive Check on the existing connections (Sockets 1 and 3).  
 5. Socket 1 fails to respond (e.g., the previous tester crashed or disconnected without a FIN). The DoIP node closes Socket 1 to free up the resource.  
 6. The DoIP node now accepts the connection on Socket 2. Sockets 2 and 3 are now active. Socket 1 becomes the new listener.  
-7.(Alternative): If both Socket 1 and Socket 3 had responded to the Alive Check, the node would be at full capacity. The Routing Activation on Socket 2 would be declined (typically with code 0x03 - Socket Registered/Active).  
+7. If both Socket 1 and Socket 3 had responded to the Alive Check, the node would be at full capacity. The Routing Activation on Socket 2 would be declined (typically with code 0x03 - Socket Registered/Active).  
 
 ⟹ When a connection is no longer required, the External Test Equipment should always close it gracefully using standard TCP FIN mechanisms. If the connection is not closed properly (e.g. cable pull), the DoIP entity will eventually free the resource either through the Alive Check process described above or via a general Inactivity Timer.
 
-##### 4.2. Vehicle and DoIP Entity Status Inspection
+###### 4.2. Vehicle and DoIP Entity Status Inspection
 Before initiating a full diagnostic session, it is often necessary to inspect the vehicle's capabilities using UDP messages. This helps prevent protocol errors during operation.
 
 **Querying Capabilities (`0x4001` / `0x4002`)**
 Before starting memory-intensive operations (like flashing), the Tester sends a **DoIP Entity Status Request (`0x4001`)**. The Edge Node responds (`0x4002`) with critical limits:
-*   **Max Data Size:** The maximum size of a DoIP message the node can process (e.g., 32KB). If the Tester exceeds this, the node will reject the packet with NACK code `0x04` (Message Too Large).
-*   **Max TCP Sockets:** The maximum number of concurrent testers supported.
+* **Max Data Size:** The maximum size of a DoIP message the node can process (e.g., 32KB). If the Tester exceeds this, the node will reject the packet with NACK code `0x04` (Message Too Large).
+* **Max TCP Sockets:** The maximum number of concurrent testers supported.
 
 Ethernet communication requires significant power. A vehicle's network interface might be online (responding to Pings) while the rest of the ECU network is in a low-power sleep mode.
 
 **Checking Readiness (`0x4003` / `0x4004`)**
 The Tester should poll the **Diagnostic Power Mode Info Request (`0x4003`)** after waking the vehicle.
-*   **Response `0x00` (Not Ready):** The Tester should wait.
-*   **Response `0x01` (Ready):** The vehicle is fully awake, and the Tester can proceed to open a TCP connection and perform Routing Activation.
+* **Response `0x00` (Not Ready):** The Tester should wait.
+* **Response `0x01` (Ready):** The vehicle is fully awake, and the Tester can proceed to open a TCP connection and perform Routing Activation.
 
-##### 4.3. Session Termination
+###### 4.3. Session Termination
 A DoIP session is terminated in one of the following ways:
 1. **Graceful Disconnect (Standard)**: The Tester sends a TCP FIN packet. The Edge Node acknowledges, closes the socket, and resets the routing activation state.
 2. **Protocol Violation (Error)**: If the Tester violates the state machine (e.g. sending UDS data before Routing Activation or sending malformed headers), the Edge Node sends a Negative Acknowledge and immediately resets (closes) the TCP socket.
 3. **Timeout Reset (Idle)**: If a socket remains idle beyond the defined limit and fails the Alive Check (no response from Tester), the Edge Node performs a local reset to free the resource.
 
-#### 5. Ethernet Interface Activation Line
+##### 5. Ethernet Interface Activation Line
 Before any TCP/IP communication can occur, the physical connection must be established. Unlike standard consumer Ethernet (which is "always on" or wakes on link pulses), automotive Ethernet PHYs (Physical Layer Transceivers) are typically powered down when the vehicle is idle to prevent battery drain.
 
 **The Activation Mechanism:**

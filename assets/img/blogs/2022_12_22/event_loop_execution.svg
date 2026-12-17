@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 410" role="img" aria-labelledby="title desc" style="background:#ffffff;">
+  <title id="title">Event-driven loop execution vs sequential blocking anti-pattern</title>
+  <desc id="desc">Shows producers posting events to a queue, the event loop blocking in get_event, and non-blocking dispatch returning promptly, contrasted with a blocking handler stalling the entire loop.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#355c7d"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b85450"/>
+    </marker>
+    <style>
+      .heading { fill: #183044; font: 700 16px Arial, sans-serif; }
+      .heading-red { fill: #b85450; font: 700 15px Arial, sans-serif; }
+      .title-txt { fill: #183044; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+      .sub-txt { fill: #334b5c; font: 13px Arial, sans-serif; text-anchor: middle; }
+      .edge-txt { fill: #355c7d; font: 600 12px Arial, sans-serif; text-anchor: middle; }
+      .edge-txt-red { fill: #b85450; font: 600 12px Arial, sans-serif; text-anchor: middle; }
+      .line-blue { fill: none; stroke: #355c7d; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .line-red { fill: none; stroke: #b85450; stroke-width: 2.2; marker-end: url(#arrow-red); }
+      .line-red-dash { fill: none; stroke: #b85450; stroke-width: 2.2; stroke-dasharray: 6,4; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+
+  <text class="heading" x="30" y="34">Event-Driven Loop (Run-to-Completion &amp; Inversion of Control)</text>
+
+  <rect x="30" y="55" width="170" height="80" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+  <text class="title-txt" x="115" y="88">Event Producers</text>
+  <text class="sub-txt" x="115" y="112">ISR · Timer · I/O</text>
+
+  <rect x="250" y="55" width="160" height="80" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+  <text class="title-txt" x="330" y="88">Event Queue</text>
+  <text class="sub-txt" x="330" y="112">FIFO [e1, e2, ...]</text>
+
+  <rect x="460" y="55" width="180" height="80" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text class="title-txt" x="550" y="88">Event Loop</text>
+  <text class="sub-txt" x="550" y="112">get_event() [BLOCK]</text>
+
+  <rect x="690" y="55" width="190" height="80" rx="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="2"/>
+  <text class="title-txt" x="785" y="88">Event Handler</text>
+  <text class="sub-txt" x="785" y="112">dispatch(e) [NO-BLOCK]</text>
+
+  <path class="line-blue" d="M200 95 H246"/>
+  <text class="edge-txt" x="225" y="85">post(e)</text>
+
+  <path class="line-blue" d="M410 95 H456"/>
+  <text class="edge-txt" x="435" y="85">pop</text>
+
+  <path class="line-blue" d="M640 95 H686"/>
+  <text class="edge-txt" x="665" y="85">call</text>
+
+  <path class="line-blue" d="M785 135 V175 H550 V139"/>
+  <text class="edge-txt" x="667" y="196">returns promptly (Run-to-Completion)</text>
+
+  <rect x="30" y="232" width="850" height="154" rx="12" fill="#fff5f5" stroke="#b85450" stroke-width="2" stroke-dasharray="7,5"/>
+  <text class="heading-red" x="50" y="262">Anti-Pattern: Mixing Sequential Blocking Inside Event Handler</text>
+
+  <rect x="55" y="286" width="215" height="68" rx="10" fill="#ffffff" stroke="#b85450" stroke-width="1.8"/>
+  <text class="title-txt" x="162" y="313">Event Queue</text>
+  <text class="sub-txt" x="162" y="336">[e2] [e3] [e4] starved...</text>
+
+  <rect x="340" y="286" width="180" height="68" rx="10" fill="#ffffff" stroke="#b85450" stroke-width="1.8"/>
+  <text class="title-txt" x="430" y="313">Event Loop</text>
+  <text class="sub-txt" x="430" y="336">Frozen / Unresponsive</text>
+
+  <rect x="590" y="286" width="265" height="68" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+  <text class="title-txt" x="722" y="313">Handler(e1)</text>
+  <text class="sub-txt" x="722" y="336">delay(5000) / blocking wait()</text>
+
+  <path class="line-red-dash" d="M270 320 H336"/>
+  <text class="edge-txt-red" x="305" y="310">stuck</text>
+
+  <path class="line-red" d="M520 320 H586"/>
+  <text class="edge-txt-red" x="555" y="310">blocked!</text>
+</svg>

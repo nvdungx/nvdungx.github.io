@@ -2,15 +2,15 @@
 layout: post
 title: C++ enumerate
 date: 2021-08-03 12:00:00
-categories: [programming]
-tags: [C++, beginner]
+categories: [Software, Programming]
+tags: [cpp, enum]
 last_modified_at: 2021-12-16
 ---
 
 ## Mapping enumerate value to a string
   In C, normally when you want to map a enumerate value to a string, to print it,
 we can implement like this.
-{% highlight C %}
+```c
 typedef enum {
   none = 0,
   pass,
@@ -27,11 +27,11 @@ void func(enVerdictValueType val)
   // incase of val receive from other source, it could cause out of array access if we don't check it carefully
   printf("VERDICT: %s\r\n", VERDICT_STR[val]);
 }
-{% endhighlight %}
+```
 
   Let try to improve above print enum implementation in C++.
 
-{% highlight C++ %}
+```cpp
 #include <vector>
 // create a general class that will do the enumerate mapping with string and do the checking
 class EnumMap
@@ -75,11 +75,11 @@ typedef enum {
 const EnumMap VERDICT_STR({"NONE", "PASS", "FAIL"});
 // use it
 >> std::cout << VERDICT_STR[pass] << std::endl;
-{% endhighlight %}
+```
 
 How about when you have a enumerate with its value does not span continuously,
 We could modify the EnumMap to use std::unordered_map<int, std::string> instead of std::vector<string>
-{% highlight C++ %}
+```cpp
 #include <unordered_map>
 
 typedef enum {
@@ -121,6 +121,6 @@ public:
         }
     }
 };
-{% endhighlight %}
+```
 
 Above class implementation help us initialize enumerate string map easier and less error-prone.
